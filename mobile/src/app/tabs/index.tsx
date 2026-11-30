@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { router } from 'expo-router';
 
 const COLORS = {
   background: '#101310',
@@ -127,12 +128,12 @@ export default function HomeScreen() {
             <Text style={styles.caloriePercentage}>62.5%</Text>
           </View>
 
-          <Pressable
-            style={styles.scanButton}
-            onPress={() => Alert.alert('Food Scanner', 'AI food recognition will be developed in our Nutrition module.')}
-          >
-            <Text style={styles.scanButtonText}>+  LOG YOUR FOOD</Text>
-          </Pressable>
+         <Pressable
+  style={styles.scanButton}
+  onPress={() => router.push('/food-scanner')}
+>
+  <Text style={styles.scanButtonText}>+  LOG YOUR FOOD</Text>
+</Pressable>
         </View>
 
         {/* ACTIVITY */}
